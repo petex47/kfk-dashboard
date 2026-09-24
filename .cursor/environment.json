@@ -1,0 +1,17 @@
+{
+  "name": "KFK Founder Dashboard",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "dev-server",
+      "command": "npm run dev -- --host",
+      "description": "Vite dev server for the KFK Founder Dashboard (React + TypeScript). Serves the app and the dev-only Notion proxy at http://localhost:5173."
+    }
+  ],
+  "ports": [
+    {
+      "name": "vite",
+      "port": 5173
+    }
+  ]
+}
