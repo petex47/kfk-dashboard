@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+body:has(.growth) {
+  margin: 0;
+  background: #0e0e0e;
+}
+
+.growth {
+  --gold: #f2c14e;
+  --bg: #0e0e0e;
+  --card: #151515;
+  --line: #2a2a2a;
+  --text: #f4f1ea;
+  --muted: rgba(244, 241, 234, 0.6);
+  min-height: 100vh;
+  padding: 56px clamp(20px, 4vw, 72px) 48px;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 14px),
+    var(--bg);
+}
+
+.growth .gold { color: var(--gold); }
+.growth strong { color: var(--text); font-weight: 700; }
+
+.g-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.g-eyebrow {
+  margin: 0 0 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.g-title {
+  margin: 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(56px, 8vw, 112px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+}
+.g-header-right { text-align: right; max-width: 460px; }
+.g-tagline {
+  margin: 0 0 10px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.g-range { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.g-rule { height: 4px; background: var(--gold); margin: 28px 0 32px; }
+
+.g-msg { color: var(--muted); font-size: 16px; }
+.g-error { border: 1px solid #e8594f; padding: 16px 18px; color: var(--text); line-height: 1.5; }
+.g-notice {
+  border-left: 4px solid var(--gold);
+  background: rgba(242, 193, 78, 0.08);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.g-cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1200px) { .g-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .g-cards { grid-template-columns: 1fr; } }
+
+.g-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  padding: 22px 22px 26px;
+}
+.g-card h3 {
+  margin: 0 0 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.g-card .big {
+  margin: 0 0 10px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(36px, 3.4vw, 54px);
+  line-height: 1;
+}
+.g-card .sub, .g-panel .sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.g-card.hero { background: var(--gold); border-color: var(--gold); color: #111; }
+.g-card.hero h3, .g-card.hero .sub, .g-card.hero strong { color: #111; }
+
+.g-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 36px 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.g-milestone { position: relative; padding: 26px 26px 28px; border-right: 1px solid var(--line); }
+.g-milestone:last-child { border-right: 0; }
+.g-ms-num {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 56px;
+  color: rgba(255, 255, 255, 0.06);
+}
+.g-ms-date {
+  margin: 0 0 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.g-milestone h4 {
+  margin: 0 0 10px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.g-milestone p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+.g-charts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+@media (max-width: 1000px) { .g-charts { grid-template-columns: 1fr; } }
+.g-panel { background: var(--card); border: 1px solid var(--line); padding: 28px 32px; }
+.g-panel h2 {
+  margin: 0 0 8px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.g-chart { position: relative; height: 320px; margin-top: 18px; }
+
+.g-foot { margin-top: 28px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.g-foot a { color: var(--gold); }

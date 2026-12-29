@@ -1,6 +1,39 @@
-# KFK Founder Dashboard
+# KFK Growth Dashboard
 
-Weekly Monday-review scorecard for **Kaizen Fuel Kitchen**.
+The home page is the **KFK Growth Dashboard**: all-time revenue, last 12 months, best week,
+average per cook, meals sold, record day, milestones, and monthly and cumulative revenue charts.
+Every number is read **live from the KFK Production ARCHIVE in Notion** each time the page loads
+(cached up to 10 minutes), so a new cook shows up as soon as its production page has
+Revenue ($), Orders, Meals Sold and Meals Made filled in. Nothing to rebuild or redeploy.
+
+### Going live on Vercel
+
+1. In Notion, create an internal integration at [notion.so/my-integrations](https://www.notion.so/my-integrations) (read content only) and copy its secret.
+2. Open the **KFK Production ARCHIVE** database → `⋯` → **Connections** → add that integration.
+3. In Vercel → the dashboard project → **Settings → Environment Variables**, add:
+
+| Variable | Value |
+|----------|-------|
+| `NOTION_TOKEN` | the integration secret |
+| `NOTION_DATABASE_ID` | `253ba4508c0e80cfa731cc2ab91c60b5` (or set `NOTION_DATA_SOURCE_ID` instead) |
+| `KFK_PRE_NOTION_REVENUE` | optional: revenue earned outside Notion (payments before Aug 2025, events, cooks never logged), added to all-time totals |
+| `KFK_PRE_NOTION_LABEL` | optional: label for that amount |
+| `KFK_EXCLUDE` | optional regex of page names to skip; default `\(old\)|CLOSED|TEMPLATE` |
+
+4. Connect the Vercel project to this repo (Settings → Git) and deploy.
+
+The data comes from `api/growth.ts`, a Vercel serverless function, so the Notion secret never
+reaches the browser. Revenue numbers are not stored in this repo. Locally, `npm run dev` serves the
+same route through the Vite plugin using `.env`.
+
+If the site is public, `/api/growth` is public too. Keep Vercel Deployment Protection on if the
+numbers should stay private.
+
+---
+
+## Founder scorecard (`?view=founder`)
+
+The older weekly Monday-review scorecard is still available at `/?view=founder`.
 
 Log revenue, meals, food cost, customers, leads, cash, training, and content. See KPIs vs playbook targets, trend charts, and a Council Read with rule-based flags. Data stays in your browser (`localStorage`).
 

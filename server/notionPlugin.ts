@@ -6,6 +6,7 @@ import {
   fetchWeeksFromNotion,
   getNotionConfig,
 } from "./notion.ts";
+import { loadGrowthData } from "../api/growth.ts";
 
 function sendJson(
   res: import("http").ServerResponse,
@@ -23,6 +24,7 @@ function sendJson(
  *   GET /api/notion/status
  *   GET /api/notion/schema
  *   GET /api/notion/weeks
+ *   GET /api/growth   (Growth Dashboard; same handler as the Vercel function)
  */
 export function notionApiPlugin(): Plugin {
   return {
@@ -32,6 +34,18 @@ export function notionApiPlugin(): Plugin {
 
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split("?")[0] ?? "";
+
+        // Same data the Vercel function at api/growth.ts serves in production.
+        if (url === "/api/growth") {
+          loadDotenv({ path: ".env", override: true });
+          try {
+            return sendJson(res, 200, await loadGrowthData());
+          } catch (err) {
+            const message = err instanceof Error ? err.message : "Notion request failed";
+            return sendJson(res, 502, { error: message });
+          }
+        }
+
         if (!url.startsWith("/api/notion")) return next();
 
         if (req.method !== "GET") {

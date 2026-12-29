@@ -1,10 +1,24 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App";
+import { GrowthDashboard } from "./growth/GrowthDashboard";
+
+// The Growth Dashboard is the home page. The older weekly founder scorecard
+// (localStorage + CSV) is still here at ?view=founder.
+const FounderScorecard = lazy(async () => {
+  await import("./index.css");
+  return import("./App");
+});
+
+const view = new URLSearchParams(window.location.search).get("view");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {view === "founder" ? (
+      <Suspense fallback={null}>
+        <FounderScorecard />
+      </Suspense>
+    ) : (
+      <GrowthDashboard />
+    )}
   </StrictMode>,
 );
