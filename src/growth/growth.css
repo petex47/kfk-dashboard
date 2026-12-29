@@ -151,3 +151,57 @@ body:has(.growth) {
 
 .g-foot { margin-top: 28px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .g-foot a { color: var(--gold); }
+
+.g-goals {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 28px 32px 30px;
+  margin-bottom: 24px;
+}
+.g-goals h2 {
+  margin: 0 0 8px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.g-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px 28px;
+  margin-top: 20px;
+}
+.g-goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.g-goal-top b {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.g-goal.hit .g-goal-top b { color: var(--gold); }
+.g-goal-bar {
+  position: relative;
+  height: 8px;
+  background: #2a2a2a;
+  margin: 10px 0 8px;
+}
+.g-goal-bar i { display: block; height: 100%; background: var(--gold); }
+.g-goal-bar em {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--text);
+}
+.g-goal p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }

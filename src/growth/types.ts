@@ -6,6 +6,18 @@ export type Cook = {
   orders: number | null;
   mealsSold: number | null;
   mealsMade: number | null;
+  cogs: number | null;
+  labor: number | null;
+};
+
+export type Goals = {
+  monthly?: number;
+  monthlyStretch?: number;
+  weekly?: number;
+  mealsFloor?: number;
+  mealsStretch?: number;
+  marginFloor?: number;
+  marginStretch?: number;
 };
 
 export type GrowthPayload = {
@@ -14,4 +26,5 @@ export type GrowthPayload = {
   cooks: Cook[];
   excluded: string[];
   preNotion: { revenue: number; label: string };
+  goals: Goals | null;
 };

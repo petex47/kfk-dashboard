@@ -13,6 +13,7 @@ import { Bar, Line } from "react-chartjs-2";
 import "./growth.css";
 import type { GrowthPayload } from "./types";
 import { computeStats, fmtDate, fmtMonth, fmtShort, money, num, parseDay } from "./stats";
+import { computeGoals } from "./goals";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Filler, Tooltip);
 
@@ -47,6 +48,13 @@ export function GrowthDashboard() {
 
   const stats = useMemo(
     () => (state.status === "ready" ? computeStats(state.data) : null),
+    [state],
+  );
+  const goalRows = useMemo(
+    () =>
+      state.status === "ready" && state.data.goals
+        ? computeGoals(state.data.cooks, state.data.goals)
+        : [],
     [state],
   );
 
@@ -182,6 +190,32 @@ export function GrowthDashboard() {
               </article>
             ))}
           </section>
+
+          {goalRows.length > 0 && (
+            <section className="g-goals">
+              <h2>
+                2027 <span className="gold">Goals</span>
+              </h2>
+              <p className="sub">Progress worked out from your Notion production pages each time this page loads</p>
+              <div className="g-goal-grid">
+                {goalRows.map((g) => (
+                  <article key={g.title} className={`g-goal${g.hit ? " hit" : ""}`}>
+                    <div className="g-goal-top">
+                      <span>{g.title}</span>
+                      <b>{g.value}</b>
+                    </div>
+                    <div className="g-goal-bar">
+                      <i style={{ width: `${g.fraction * 100}%` }} />
+                      {g.marker != null && (
+                        <em style={{ left: `${g.marker * 100}%` }} title="Floor" />
+                      )}
+                    </div>
+                    <p>{g.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="g-charts">
             <article className="g-panel">

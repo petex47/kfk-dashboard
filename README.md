@@ -19,6 +19,7 @@ Revenue ($), Orders, Meals Sold and Meals Made filled in. Nothing to rebuild or 
 | `KFK_PRE_NOTION_REVENUE` | optional: revenue earned outside Notion (payments before Aug 2025, events, cooks never logged), added to all-time totals |
 | `KFK_PRE_NOTION_LABEL` | optional: label for that amount |
 | `KFK_EXCLUDE` | optional regex of page names to skip; default `\(old\)|CLOSED|TEMPLATE` |
+| `KFK_GOALS` | optional JSON of goal targets, e.g. `{"monthly":10000,"monthlyStretch":15000,"weekly":2500,"mealsFloor":250,"mealsStretch":400,"marginFloor":30,"marginStretch":40}` (example values). Shows a Goals section with progress worked out from Notion. Kept in Vercel so the targets stay out of this public repo. |
 
 4. Connect the Vercel project to this repo (Settings → Git) and deploy.
 

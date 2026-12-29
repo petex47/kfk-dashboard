@@ -20,6 +20,9 @@ import type {
  *                                      events, cooks never logged). Added to all-time totals.
  *   KFK_PRE_NOTION_LABEL     optional  short label for that amount
  *   KFK_EXCLUDE              optional  regex of page names to skip (default: "\(old\)|CLOSED|TEMPLATE")
+ *   KFK_GOALS                optional  JSON of goal targets, kept out of this public repo, e.g.
+ *     {"monthly":10000,"monthlyStretch":15000,"weekly":2500,"mealsFloor":250,
+ *      "mealsStretch":400,"marginFloor":30,"marginStretch":40}   (example values)
  */
 
 export type Cook = {
@@ -29,6 +32,18 @@ export type Cook = {
   orders: number | null;
   mealsSold: number | null;
   mealsMade: number | null;
+  cogs: number | null; // COGS ($), food cost
+  labor: number | null; // Labor Cost ($)
+};
+
+export type Goals = {
+  monthly?: number;
+  monthlyStretch?: number;
+  weekly?: number;
+  mealsFloor?: number;
+  mealsStretch?: number;
+  marginFloor?: number; // percent
+  marginStretch?: number; // percent
 };
 
 export type GrowthPayload = {
@@ -37,6 +52,7 @@ export type GrowthPayload = {
   cooks: Cook[];
   excluded: string[];
   preNotion: { revenue: number; label: string };
+  goals: Goals | null;
 };
 
 const DEFAULT_EXCLUDE = "\\(old\\)|CLOSED|TEMPLATE";
@@ -91,6 +107,8 @@ export function pageToCook(page: PageObjectResponse): Cook | null {
     orders: readNumber(pick(page, "Orders")),
     mealsSold: readNumber(pick(page, "Meals Sold")),
     mealsMade: readNumber(pick(page, "Meals Made")),
+    cogs: readNumber(pick(page, "COGS ($)", "COGS", "Food Cost")),
+    labor: readNumber(pick(page, "Labor Cost ($)", "Labor Cost")),
   };
 }
 
@@ -124,6 +142,32 @@ export function cleanCooks(
 
   const cooks = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
   return { cooks, excluded };
+}
+
+const GOAL_KEYS: (keyof Goals)[] = [
+  "monthly",
+  "monthlyStretch",
+  "weekly",
+  "mealsFloor",
+  "mealsStretch",
+  "marginFloor",
+  "marginStretch",
+];
+
+/** Parse KFK_GOALS; keep only positive numbers for known keys. */
+export function parseGoals(raw: string | undefined): Goals | null {
+  if (!raw?.trim()) return null;
+  try {
+    const obj = JSON.parse(raw) as Record<string, unknown>;
+    const goals: Goals = {};
+    for (const key of GOAL_KEYS) {
+      const v = Number(obj[key]);
+      if (Number.isFinite(v) && v > 0) goals[key] = v;
+    }
+    return Object.keys(goals).length ? goals : null;
+  } catch {
+    return null;
+  }
 }
 
 function toUuid(raw: string): string {
@@ -185,6 +229,7 @@ export async function loadGrowthData(): Promise<GrowthPayload> {
       revenue: Number.isFinite(pre) ? pre : 0,
       label: process.env.KFK_PRE_NOTION_LABEL?.trim() || "Revenue before Notion tracking",
     },
+    goals: parseGoals(process.env.KFK_GOALS),
   };
 }
 
